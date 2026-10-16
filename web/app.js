@@ -1837,6 +1837,11 @@ function themeHealth() {
  * exactly the people a contrast warning exists for. Each row is also a link into the token
  * that causes it, which turns the summary from a complaint into a route to the fix.
  */
+function announceHealth(text) {
+  const status = $('#health-status')
+  if (status.textContent !== text) status.textContent = text
+}
+
 function renderHealth() {
   const button = $('#health')
   const detail = $('#health-detail')
@@ -1845,6 +1850,7 @@ function renderHealth() {
   if (!health) {
     button.hidden = true
     detail.hidden = true
+    announceHealth('')
     return
   }
 
@@ -1853,6 +1859,7 @@ function renderHealth() {
   if (health.issues.length === 0) {
     button.className = 'health is-ok'
     button.textContent = 'Contrast OK'
+    announceHealth(button.textContent)
     button.disabled = true
     detail.hidden = true
     button.setAttribute('aria-expanded', 'false')
@@ -1867,6 +1874,7 @@ function renderHealth() {
   button.textContent = health.introduced > 0
     ? `${health.introduced} contrast issue${health.introduced === 1 ? '' : 's'}`
     : `Bootstrap defaults: ${health.inherited} contrast issue${health.inherited === 1 ? '' : 's'}`
+  announceHealth(button.textContent)
 
   $('#health-detail-head').textContent = health.introduced > 0
     ? 'Below WCAG AA (4.5:1) for body text. Select one to edit it.'
@@ -2600,8 +2608,13 @@ function wire() {
     const url = `${location.origin}${location.pathname}#theme=${fragment}`
 
     await navigator.clipboard.writeText(url)
-    $('#share').textContent = url.length > 2000 ? 'Copied (long link)' : 'Link copied'
-    setTimeout(() => ($('#share').textContent = 'Copy share link'), 1600)
+    const done = url.length > 2000 ? 'Copied (long link)' : 'Link copied'
+    $('#share').textContent = done
+    $('#export-status').textContent = done
+    setTimeout(() => {
+      $('#share').textContent = 'Copy share link'
+      $('#export-status').textContent = ''
+    }, 1600)
   })
 
   $('#change-count').addEventListener('click', () => {
@@ -2657,7 +2670,11 @@ function wire() {
     const { text } = exportContent()
     await navigator.clipboard.writeText(text)
     $('#copy').textContent = 'Copied'
-    setTimeout(() => ($('#copy').textContent = 'Copy'), 1200)
+    $('#export-status').textContent = 'Copied'
+    setTimeout(() => {
+      $('#copy').textContent = 'Copy'
+      $('#export-status').textContent = ''
+    }, 1200)
   })
 
   $('#stackblitz').addEventListener('click', openInStackblitz)

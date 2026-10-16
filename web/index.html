@@ -79,6 +79,7 @@
 
         <div class="health-wrap">
           <button type="button" class="health" id="health" aria-expanded="false" aria-controls="health-detail" hidden></button>
+          <span class="visually-hidden" id="health-status" role="status" aria-live="polite"></span>
           <div class="health-detail" id="health-detail" hidden>
             <p class="health-detail-head" id="health-detail-head"></p>
             <div id="health-list" class="health-groups"></div>
@@ -219,6 +220,7 @@
       </div>
 
       <p class="export-message" id="export-message" role="alert" hidden></p>
+      <p class="visually-hidden" id="export-status" role="status" aria-live="polite"></p>
 
       <div class="export-actions">
         <button type="button" class="button button-decision" id="download">Download</button>
