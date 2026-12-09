@@ -539,6 +539,14 @@ function changedIn(sectionId) {
   return Object.keys(state.overrides).filter((path) => path.split('.')[0] === sectionId).length
 }
 
+/*
+ * Components whose markup is produced by a third-party library at runtime, so there is no
+ * static DOM to put in the sample. Vendoring the library would add a runtime dependency for
+ * a couple of components, and a hand-written copy of its DOM would rot, so the panel says
+ * why instead of looking like an oversight.
+ */
+const THIRD_PARTY_MARKUP = new Set(['calendar', 'datepicker'])
+
 /**
  * Whether the sample actually renders a component, asked of the preview rather than kept in
  * a list here.
@@ -587,7 +595,9 @@ function renderEditor() {
   const problem = component?.inert
     ? `Bootstrap defines ${component.sassMap} and never uses it, so changes here have no effect — not in the preview, and not in your project either. That is a bug in Bootstrap, not a limitation of this tool.`
     : component && !isPreviewed(component)
-      ? `The sample does not render ${component.selector}, so changes here will not show in the preview. They still export.`
+      ? THIRD_PARTY_MARKUP.has(component.name)
+        ? `${component.selector} is markup that vanilla-calendar renders at runtime, so the sample has no static copy of it and changes here will not show in the preview. They still export.`
+        : `The sample does not render ${component.selector}, so changes here will not show in the preview. They still export.`
       : null
 
   warning.hidden = !problem
