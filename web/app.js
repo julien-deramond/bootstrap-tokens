@@ -646,6 +646,7 @@ function renderToken(path) {
 
   const name = document.createElement('div')
   name.className = 'token-name'
+  name.translate = false
 
   const code = document.createElement('code')
   code.textContent = path
@@ -984,6 +985,7 @@ function renderFlag(option) {
   const text = document.createElement('span')
   const name = document.createElement('code')
   name.textContent = option.name
+  name.translate = false
   const help = document.createElement('span')
   help.className = 'option-help'
   help.textContent = option.describe
@@ -1002,6 +1004,7 @@ function renderOptionValue(option) {
   const text = document.createElement('span')
   const name = document.createElement('code')
   name.textContent = option.name
+  name.translate = false
   const help = document.createElement('span')
   help.className = 'option-help'
   help.textContent = option.describe
@@ -1403,6 +1406,7 @@ function renderAddColor() {
 
     const name = document.createElement('code')
     name.textContent = hue
+    name.translate = false
 
     const remove = document.createElement('button')
     remove.type = 'button'
@@ -1914,6 +1918,7 @@ function buildHealthIssueList(issues) {
 
     const path = document.createElement('code')
     path.textContent = issue.path
+    path.translate = false
 
     const meta = document.createElement('span')
     meta.className = 'health-issue-meta'
@@ -2236,6 +2241,7 @@ function renderExport() {
   for (const step of steps ?? []) {
     const item = document.createElement('li')
     item.innerHTML = step
+    for (const code of item.querySelectorAll('code')) code.translate = false
     list.append(item)
   }
 
