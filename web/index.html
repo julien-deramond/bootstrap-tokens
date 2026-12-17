@@ -40,6 +40,8 @@
     <link rel="stylesheet" href="./app.css" />
   </head>
   <body>
+    <a class="skip-link" href="#preview-region">Skip to preview</a>
+    <a class="skip-link skip-link-controls" href="#panel">Skip to controls</a>
     <header class="topbar">
       <div class="brand">
         <svg class="brand-mark" viewBox="0 0 32 32" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M15,3 A12,12 0 0 0 3,15 H15 Z"/><circle cx="23" cy="9" r="6"/><path d="M3,17 H11 L15,21 V29 H3 Z"/><path fill-rule="evenodd" d="M17,17 h12 v12 h-12 Z M19,19 v8 h8 v-8 Z"/></svg>
@@ -50,7 +52,7 @@
               <svg viewBox="0 0 12 12" width="9" height="9" aria-hidden="true"><path d="m2 4.5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <div class="theme-menu" id="theme-menu" hidden>
-              <ul id="theme-list"></ul>
+              <ul id="theme-list" translate="no"></ul>
               <div class="theme-menu-actions">
                 <button type="button" class="chip-button" id="theme-new">New</button>
                 <button type="button" class="chip-button" id="theme-duplicate">Duplicate</button>
@@ -105,7 +107,7 @@
     </div>
 
     <main class="layout">
-      <section class="panel" aria-label="Theme controls">
+      <section class="panel" id="panel" tabindex="-1" aria-label="Theme controls">
         <div class="panel-tabs" role="tablist" id="mode">
           <button type="button" role="tab" id="tab-simple" aria-controls="simple" data-mode="simple" aria-selected="true">Design</button>
           <button type="button" role="tab" id="tab-advanced" aria-controls="advanced" data-mode="advanced" aria-selected="false" tabindex="-1">All tokens</button>
@@ -133,7 +135,7 @@
         </div>
       </section>
 
-      <section class="preview" aria-label="Live preview">
+      <section class="preview" id="preview-region" tabindex="-1" aria-label="Live preview">
         <div class="preview-head">
           <div class="segmented" id="scenario" role="group" aria-label="What to preview">
             <button type="button" data-scenario="components">Components</button>
@@ -164,7 +166,7 @@
             <button type="button" class="chip" id="change-count" aria-expanded="false" aria-controls="changes-detail">no changes</button>
             <div class="changes-detail" id="changes-detail" hidden>
               <p class="changes-head" id="changes-head"></p>
-              <ul id="changes-list"></ul>
+              <ul id="changes-list" translate="no"></ul>
             </div>
           </div>
         </div>
@@ -203,9 +205,9 @@
       </form>
 
       <div class="tabs" role="tablist" id="export-tabs">
-        <button type="button" role="tab" id="tab-scss" aria-controls="export-panel" data-tab="scss" aria-selected="true">custom.scss</button>
-        <button type="button" role="tab" id="tab-css" aria-controls="export-panel" data-tab="css" aria-selected="false" tabindex="-1">theme.css</button>
-        <button type="button" role="tab" id="tab-json" aria-controls="export-panel" data-tab="json" aria-selected="false" tabindex="-1">theme.json</button>
+        <button type="button" role="tab" id="tab-scss" translate="no" aria-controls="export-panel" data-tab="scss" aria-selected="true">custom.scss</button>
+        <button type="button" role="tab" id="tab-css" translate="no" aria-controls="export-panel" data-tab="css" aria-selected="false" tabindex="-1">theme.css</button>
+        <button type="button" role="tab" id="tab-json" translate="no" aria-controls="export-panel" data-tab="json" aria-selected="false" tabindex="-1">theme.json</button>
         <button type="button" role="tab" id="tab-sources" aria-controls="export-panel" data-tab="sources" aria-selected="false" tabindex="-1">Bootstrap sources</button>
         <button type="button" role="tab" id="tab-a11y" aria-controls="export-panel" data-tab="a11y" aria-selected="false" tabindex="-1">contrast report</button>
       </div>
@@ -213,7 +215,7 @@
       <div id="export-panel" role="tabpanel" class="export-panel">
         <p class="export-note" id="export-note"></p>
         <ol class="export-steps" id="export-steps" hidden></ol>
-        <pre class="export-code" tabindex="0"><code id="export-code"></code></pre>
+        <pre class="export-code" tabindex="0" translate="no"><code id="export-code"></code></pre>
       </div>
 
       <p class="export-message" id="export-message" role="alert" hidden></p>

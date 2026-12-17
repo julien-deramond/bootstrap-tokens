@@ -67,6 +67,23 @@ body {
 
 /* --- top bar ------------------------------------------------------------ */
 
+.skip-link {
+  position: absolute;
+  inset-block-start: .5rem;
+  inset-inline-start: .5rem;
+  z-index: 100;
+  padding: .5rem .875rem;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-300%);
+}
+.skip-link:focus { transform: none; outline: 2px solid var(--ink); outline-offset: 2px; }
+.skip-link-controls:focus { inset-inline-start: 12rem; }
+:is(#preview-region, #panel):focus { outline: none; }
+
 .topbar {
   display: flex;
   gap: 1rem;
@@ -229,7 +246,7 @@ body[data-mode="advanced"] .layout { grid-template-columns: minmax(30rem, 54rem)
 .panel-tabs button[aria-selected="true"] { color: var(--ink); border-block-end-color: var(--accent); }
 .panel-tabs button:hover { color: var(--ink); }
 
-.panel-body { flex: 1; min-height: 0; overflow-y: auto; }
+.panel-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .advanced-split { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); align-items: start; }
 .rail { border-inline-end: 1px solid var(--line); }
 .rail-search { padding: .625rem .75rem; border-block-end: 1px solid var(--line); position: sticky; top: 0; background: var(--surface); z-index: 1; }
@@ -447,6 +464,9 @@ body[data-mode="advanced"] .layout { grid-template-columns: minmax(30rem, 54rem)
   box-shadow: 0 24px 60px rgb(0 0 0 / 28%);
 }
 
+.export { overscroll-behavior: contain; }
+.export-panel { overscroll-behavior: contain; }
+html:has(dialog.export[open]) { overflow: hidden; }
 .export::backdrop { background: color-mix(in oklab, var(--color-bg) 70%, transparent); }
 .export[open] { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
 .export-panel { display: grid; grid-template-rows: auto auto minmax(0, 1fr); min-block-size: 0; }
@@ -478,6 +498,7 @@ body[data-mode="advanced"] .layout { grid-template-columns: minmax(30rem, 54rem)
   margin: .625rem 1rem;
   padding: .875rem;
   overflow: auto;
+  overscroll-behavior: contain;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface-sunken);
@@ -776,6 +797,7 @@ body[data-mode="advanced"] .layout { grid-template-columns: minmax(30rem, 54rem)
   inline-size: min(34rem, 84vw);
   max-block-size: 24rem;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: .625rem;
   border: 1px solid var(--line-strong);
   border-radius: 8px;
@@ -989,7 +1011,7 @@ summary.health-group-heading::marker { font-size: .5625rem; }
   box-shadow: 0 12px 32px rgb(0 0 0 / 55%);
 }
 
-.theme-menu ul { margin: 0 0 .3125rem; padding: 0; list-style: none; max-block-size: 14rem; overflow-y: auto; }
+.theme-menu ul { margin: 0 0 .3125rem; padding: 0; list-style: none; max-block-size: 14rem; overflow-y: auto; overscroll-behavior: contain; }
 
 .theme-menu li button {
   display: flex;
@@ -1028,6 +1050,7 @@ summary.health-group-heading::marker { font-size: .5625rem; }
   inline-size: min(32rem, 84vw);
   max-block-size: 24rem;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: .625rem;
   border: 1px solid var(--line-strong);
   border-radius: 8px;
