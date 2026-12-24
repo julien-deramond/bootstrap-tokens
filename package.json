@@ -29,8 +29,8 @@
   "devDependencies": {
     "bootstrap": "6.0.0-alpha.2",
     "playwright-core": "^1.66.0",
-    "sass": "^1.109.0",
-    "style-dictionary": "^5.8.0",
+    "sass": "^2.1.0",
+    "style-dictionary": "^5.8.1",
     "typescript": "^7.0.2"
   },
   "keywords": [
